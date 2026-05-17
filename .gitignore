@@ -1,0 +1,23 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Environment — NEVER commit these
+.env
+.env.local
+.env.*.local
+
+# Database file (contains real data)
+*.db
+*.db-journal
+
+# Build output
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

@@ -1,0 +1,77 @@
+/* src/index.css */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #111110;
+  color: #e8e6e1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar theming */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1a18;
+}
+::-webkit-scrollbar-thumb {
+  background: #2e2e2b;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3e3e3b;
+}
+/* src/index.css — append to existing file */
+
+:root,
+[data-theme="dark"] {
+  --bg: #111110;
+  --rail-bg: #161614;
+  --list-bg: #161614;
+  --editor-bg: #111110;
+  --panel-bg: #141412;
+  --border: #272724;
+  --border-soft: #1e1e1c;
+  --amber: #e8a838;
+  --amber-dim: rgba(232, 168, 56, 0.12);
+  --amber-border: rgba(232, 168, 56, 0.25);
+  --text: #e2e0db;
+  --text-muted: #6b6964;
+  --text-faint: #3e3e3a;
+  --text-editor: #c8c4bc;
+  --text-title: #f0ece4;
+  --input-bg: #111110;
+  --hover-bg: rgba(255, 255, 255, 0.03);
+  --error: #e87070;
+  --success: #70c97a;
+  --radius: 9px;
+}
+
+[data-theme="light"] {
+  --bg: #f5f3ef;
+  --rail-bg: #eceae5;
+  --list-bg: #eceae5;
+  --editor-bg: #f5f3ef;
+  --panel-bg: #e8e5df;
+  --border: #d4d0c8;
+  --border-soft: #dedad2;
+  --amber: #c07818;
+  --amber-dim: rgba(192, 120, 24, 0.1);
+  --amber-border: rgba(192, 120, 24, 0.3);
+  --text: #2a2820;
+  --text-muted: #7a7468;
+  --text-faint: #a8a49c;
+  --text-editor: #3a3830;
+  --text-title: #1a1810;
+  --input-bg: #f0ede8;
+  --hover-bg: rgba(0, 0, 0, 0.04);
+  --error: #c04040;
+  --success: #388040;
+  --radius: 9px;
+}

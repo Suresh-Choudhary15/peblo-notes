@@ -1,0 +1,39 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  aiUsageCount Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  notes Note[]
+}
+
+model Note {
+  id         String   @id @default(uuid())
+  title      String
+  content    String
+  tags       String   @default("[]") // JSON-serialised string array — SQLite has no native array type
+  isArchived Boolean  @default(false)
+  isPublic   Boolean  @default(false)
+  shareId    String?  @unique // stable token used in public share URLs
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  aiInsights  String?   // JSON blob: { summary, action_items, suggested_title }
+  lastAiRunAt DateTime? // timestamp of last successful AI run
+}
